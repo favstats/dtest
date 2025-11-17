@@ -1,0 +1,48 @@
+---
+title: "{{< iconify ph house-fill >}} Home"
+format: html
+---
+
+```{r}
+#| include: false
+library(dashboardr)
+```
+
+# Welcome to Iconify Tabs Demo! 🎨
+
+This dashboard demonstrates that **iconify icons work in tab titles**!
+
+Navigate to the **Analysis** page to see tabs with icons.
+
+## How It Works
+
+By adding `prefer-html: true` to `_quarto.yml`, Quarto processes HTML
+in markdown headers, which enables iconify shortcodes in tab names.
+
+### Example Syntax:
+
+```r
+viz <- create_viz(type = "bar", ...) %>%
+  add_viz(tabgroup = "charts/basic") %>%
+  set_tabgroup_labels(
+    charts = "Charts",
+    basic = "{{< iconify mdi:chart-bar >}} Basic Chart"
+  )
+```
+
+## Try These Icon Sets:
+
+- **Material Design Icons**: `mdi:*`
+- **Phosphor**: `ph:*`
+- **Microsoft Fluent**: `fluent:*`
+- **IBM Carbon**: `carbon:*`
+- **Heroicons**: `heroicons:*`
+
+Browse all icons at: [https://icon-sets.iconify.design/](https://icon-sets.iconify.design/)
+
+
+```{r, echo=FALSE, message=FALSE, warning=FALSE, results='asis'}
+# Use dashboardr's loading overlay function
+dashboardr::add_loading_overlay("Loading", 1, theme = "light")
+```
+

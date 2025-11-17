@@ -1,0 +1,58 @@
+[
+  {
+    "objectID": "analysis.html",
+    "href": "analysis.html",
+    "title": " Analysis",
+    "section": "",
+    "text": "Check out the tabs below -x they all have icons! ✨\nThe icons appear directly in the tab titles, making navigation more intuitive and visually appealing.\n\n\n\n\n\n\n\nLoading\n\n\n\n\n\n\nInformation literacy scores were highest at 85%.\n                     Participants excelled at search strategies and\n                     source evaluation.\n\n\n\n Basic Chart Grouped View\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n Overall Timeline Grouped View\n\n\nWhich of the following icons refer to the function for cutting or removing parts of a picture (\"cropping\")?‘, preset = ’question’\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n  \n    \n      \n        \n      \n    \n    \n      \n      \n       / 2"
+  },
+  {
+    "objectID": "analysis.html#charts",
+    "href": "analysis.html#charts",
+    "title": " Analysis",
+    "section": "",
+    "text": "Basic Chart Grouped View"
+  },
+  {
+    "objectID": "analysis.html#trends",
+    "href": "analysis.html#trends",
+    "title": " Analysis",
+    "section": "",
+    "text": "Overall Timeline Grouped View\n\n\nWhich of the following icons refer to the function for cutting or removing parts of a picture (\"cropping\")?‘, preset = ’question’\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n  \n    \n      \n        \n      \n    \n    \n      \n      \n       / 2"
+  },
+  {
+    "objectID": "analysis_p2.html",
+    "href": "analysis_p2.html",
+    "title": " Analysis",
+    "section": "",
+    "text": "Check out the tabs below -x they all have icons! ✨\nThe icons appear directly in the tab titles, making navigation more intuitive and visually appealing.\n\n\n\n\n\n\n\nLoading\n\n\n\n\n\n\nInformation literacy scores were highest at 85%.\n                     Participants excelled at search strategies and\n                     source evaluation.\n\n\n\n Microsoft Fluent IBM Carbon Heroicons\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n  \n    \n      \n        \n      \n    \n    \n      \n      \n       / 2"
+  },
+  {
+    "objectID": "analysis_p2.html#icon-sets",
+    "href": "analysis_p2.html#icon-sets",
+    "title": " Analysis",
+    "section": "",
+    "text": "Microsoft Fluent IBM Carbon Heroicons\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n  \n    \n      \n        \n      \n    \n    \n      \n      \n       / 2"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": " Home",
+    "section": "",
+    "text": "This dashboard demonstrates that iconify icons work in tab titles!\nNavigate to the Analysis page to see tabs with icons.\n\n\nBy adding prefer-html: true to _quarto.yml, Quarto processes HTML in markdown headers, which enables iconify shortcodes in tab names.\n\n\nviz &lt;- create_viz(type = \"bar\", ...) %&gt;%\n  add_viz(tabgroup = \"charts/basic\") %&gt;%\n  set_tabgroup_labels(\n    charts = \"Charts\",\n    basic = \" Basic Chart\"\n  )\n\n\n\n\n\nMaterial Design Icons: mdi:*\nPhosphor: ph:*\nMicrosoft Fluent: fluent:*\nIBM Carbon: carbon:*\nHeroicons: heroicons:*\n\nBrowse all icons at: https://icon-sets.iconify.design/\n\n\n\n\n\nLoading"
+  },
+  {
+    "objectID": "index.html#how-it-works",
+    "href": "index.html#how-it-works",
+    "title": " Home",
+    "section": "",
+    "text": "By adding prefer-html: true to _quarto.yml, Quarto processes HTML in markdown headers, which enables iconify shortcodes in tab names.\n\n\nviz &lt;- create_viz(type = \"bar\", ...) %&gt;%\n  add_viz(tabgroup = \"charts/basic\") %&gt;%\n  set_tabgroup_labels(\n    charts = \"Charts\",\n    basic = \" Basic Chart\"\n  )"
+  },
+  {
+    "objectID": "index.html#try-these-icon-sets",
+    "href": "index.html#try-these-icon-sets",
+    "title": " Home",
+    "section": "",
+    "text": "Material Design Icons: mdi:*\nPhosphor: ph:*\nMicrosoft Fluent: fluent:*\nIBM Carbon: carbon:*\nHeroicons: heroicons:*\n\nBrowse all icons at: https://icon-sets.iconify.design/\n\n\n\n\n\nLoading"
+  }
+]

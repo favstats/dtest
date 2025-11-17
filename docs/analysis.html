@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.5.57">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title> Analysis – Iconify in Tabs Demo</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-contrib/iconify-3.0.0/iconify-icon.min.js"></script>
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<link href="site_libs/htmltools-fill-0.5.8.1/fill.css" rel="stylesheet">
+<script src="site_libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
+<script src="site_libs/jquery-3.5.1/jquery.min.js"></script>
+<script src="site_libs/proj4js-2.3.15/proj4.js"></script>
+<link href="site_libs/highcharts-9.3.1/css/motion.css" rel="stylesheet">
+<script src="site_libs/highcharts-9.3.1/highcharts.js"></script>
+<script src="site_libs/highcharts-9.3.1/highcharts-3d.js"></script>
+<script src="site_libs/highcharts-9.3.1/highcharts-more.js"></script>
+<script src="site_libs/highcharts-9.3.1/modules/stock.js"></script>
+<script src="site_libs/highcharts-9.3.1/modules/map.js"></script>
+<script src="site_libs/highcharts-9.3.1/modules/data.js"></script>
+<script src="site_libs/highcharts-9.3.1/modules/exporting.js"></script>
+<script src="site_libs/highcharts-9.3.1/modules/offline-exporting.js"></script>
+<script src="site_libs/highcharts-9.3.1/modules/drilldown.js"></script>
+<script src="site_libs/highcharts-9.3.1/modules/item-series.js"></script>
+<script src="site_libs/highcharts-9.3.1/modules/overlapping-datalabels.js"></script>
+<script src="site_libs/highcharts-9.3.1/modules/annotations.js"></script>
+<script src="site_libs/highcharts-9.3.1/modules/export-data.js"></script>
+<script src="site_libs/highcharts-9.3.1/modules/funnel.js"></script>
+<script src="site_libs/highcharts-9.3.1/modules/heatmap.js"></script>
+<script src="site_libs/highcharts-9.3.1/modules/treemap.js"></script>
+<script src="site_libs/highcharts-9.3.1/modules/sankey.js"></script>
+<script src="site_libs/highcharts-9.3.1/modules/dependency-wheel.js"></script>
+<script src="site_libs/highcharts-9.3.1/modules/organization.js"></script>
+<script src="site_libs/highcharts-9.3.1/modules/solid-gauge.js"></script>
+<script src="site_libs/highcharts-9.3.1/modules/streamgraph.js"></script>
+<script src="site_libs/highcharts-9.3.1/modules/sunburst.js"></script>
+<script src="site_libs/highcharts-9.3.1/modules/vector.js"></script>
+<script src="site_libs/highcharts-9.3.1/modules/wordcloud.js"></script>
+<script src="site_libs/highcharts-9.3.1/modules/xrange.js"></script>
+<script src="site_libs/highcharts-9.3.1/modules/tilemap.js"></script>
+<script src="site_libs/highcharts-9.3.1/modules/venn.js"></script>
+<script src="site_libs/highcharts-9.3.1/modules/gantt.js"></script>
+<script src="site_libs/highcharts-9.3.1/modules/timeline.js"></script>
+<script src="site_libs/highcharts-9.3.1/modules/parallel-coordinates.js"></script>
+<script src="site_libs/highcharts-9.3.1/modules/bullet.js"></script>
+<script src="site_libs/highcharts-9.3.1/modules/coloraxis.js"></script>
+<script src="site_libs/highcharts-9.3.1/modules/dumbbell.js"></script>
+<script src="site_libs/highcharts-9.3.1/modules/lollipop.js"></script>
+<script src="site_libs/highcharts-9.3.1/modules/series-label.js"></script>
+<script src="site_libs/highcharts-9.3.1/plugins/motion.js"></script>
+<script src="site_libs/highcharts-9.3.1/custom/reset.js"></script>
+<script src="site_libs/highcharts-9.3.1/modules/boost.js"></script>
+<script src="site_libs/highchart-binding-0.9.4/highchart.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+<!-- Privacy-friendly analytics by Plausible -->
+<script async="" src="https://plausible.io/js/pa-UnPiJwxFi8TS-XAvCdgQx.js"></script>
+<script>
+  window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+  plausible.init()
+</script>
+
+
+<link rel="stylesheet" href="assets/modal.css">
+<link rel="stylesheet" href="assets/pagination.css">
+</head>
+
+<body class="nav-fixed">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Iconify in Tabs Demo</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="./analysis.html" aria-current="page"> 
+<span class="menu-text"><iconify-icon role="img" inline="" icon="ph:chart-bar-fill" aria-label="Icon chart-bar-fill from ph Iconify.design set." title="Icon chart-bar-fill from ph Iconify.design set."></iconify-icon> Analysis</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content column-page" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><iconify-icon role="img" inline="" icon="ph:chart-bar-fill" aria-label="Icon chart-bar-fill from ph Iconify.design set." title="Icon chart-bar-fill from ph Iconify.design set."></iconify-icon> Analysis</h1>
+</div>
+
+
+
+<div class="quarto-title-meta column-page">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="data-analysis-with-iconified-tabs" class="level1">
+<h1>Data Analysis with Iconified Tabs</h1>
+<p>Check out the tabs below -x they all have icons! ✨</p>
+<p>The icons appear directly in the tab titles, making navigation more intuitive and visually appealing.</p>
+<link rel="stylesheet" href="assets/modal.css?v=20251117112527">
+<script src="assets/modal.js?v=20251117112527"></script>
+<div>
+<style>
+      #page-loading-overlay {
+        position: fixed; inset: 0; z-index: 9999;
+        display: flex; align-items: center; justify-content: center;
+        background: rgba(255,255,255,0.98);
+        backdrop-filter: blur(10px);
+        transition: opacity .35s ease, visibility .35s ease;
+      }
+      #page-loading-overlay.hide { opacity: 0; visibility: hidden; }
+      .plo-card {
+        background: rgba(255,255,255,0.85);
+        border: 1px solid rgba(0,0,0,0.03);
+        border-radius: 18px;
+        padding: 1rem 1.2rem .9rem 1.2rem;
+        display: flex; flex-direction: column; gap: .5rem; align-items: center;
+        box-shadow: 0 14px 38px rgba(15,23,42,0.05);
+        min-width: 185px;
+      }
+      .plo-spinner {
+        width: 38px; height: 38px; border-radius: 9999px;
+        border: 3px solid rgba(148,163,184,0.32);
+        border-top-color: rgba(15,23,42,0.9);
+        animation: plo-spin 1s linear infinite;
+      }
+      @keyframes plo-spin { to { transform: rotate(360deg); } }
+      .plo-title { font-size: .8rem; font-weight: 500; color: rgba(15,23,42,0.85); }
+      .plo-sub { font-size: .68rem; color: rgba(15,23,42,0.4); }
+    </style>
+<div id="page-loading-overlay">
+<div class="plo-card">
+<div class="plo-spinner"></div>
+<div class="plo-title">Loading</div>
+</div>
+</div>
+<script>
+      window.addEventListener('load', function() {
+        setTimeout(function() {
+          var el = document.getElementById('page-loading-overlay');
+          if (el) el.classList.add('hide');
+        }, 1);
+      });
+    </script>
+</div>
+<div id="PDCCS1R" class="modal-content" style="display:none;"><h2 class="anchored" data-anchor-id="data-analysis-with-iconified-tabs">Digital Content Creation: Performance Questions</h2>
+<img src="https://placehold.co/600x400/EEE/31343C" style="max-width:100%; height:auto;">
+<p>Information literacy scores were highest at 85%.
+                     Participants excelled at search strategies and
+                     source evaluation.</p></div>
+<section id="charts" class="level2">
+<h2 class="anchored" data-anchor-id="charts"><iconify-icon role="img" inline="" icon="ph:chart-bar-fill" aria-label="Icon chart-bar-fill from ph Iconify.design set." title="Icon chart-bar-fill from ph Iconify.design set."></iconify-icon> Charts</h2>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true"><iconify-icon role="img" inline="" icon="mdi:chart-bar" aria-label="Icon chart-bar from mdi Iconify.design set." title="Icon chart-bar from mdi Iconify.design set."></iconify-icon> Basic Chart</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false"><iconify-icon role="img" inline="" icon="mdi:gender-transgender" aria-label="Icon gender-transgender from mdi Iconify.design set." title="Icon gender-transgender from mdi Iconify.design set."></iconify-icon> Grouped View</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<div class="cell">
+<div class="cell-output-display">
+<div class="highchart html-widget html-fill-item" id="htmlwidget-776054db810bf6305f13" style="width:100%;height:433px;"></div>
+<script type="application/json" data-for="htmlwidget-776054db810bf6305f13">{"x":{"hc_opts":{"chart":{"reflow":true,"type":"bar"},"title":{"text":null},"yAxis":{"title":{"text":"Percentage"}},"credits":{"enabled":false},"exporting":{"enabled":false},"boost":{"enabled":false},"plotOptions":{"series":{"label":{"enabled":false},"turboThreshold":0,"dataLabels":{"enabled":true,"format":"{point.y:.0f}%"}},"treemap":{"layoutAlgorithm":"squarified"}},"xAxis":{"categories":["A","B","C","D"],"title":{"text":"category"}},"series":[{"data":[25,25,25,25],"name":"Percentage","showInLegend":false,"colorByPoint":true}],"colors":["#2563eb","#7c3aed","#059669","#dc2626"]},"theme":{"chart":{"backgroundColor":"transparent"},"colors":["#7cb5ec","#434348","#90ed7d","#f7a35c","#8085e9","#f15c80","#e4d354","#2b908f","#f45b5b","#91e8e1"]},"conf_opts":{"global":{"Date":null,"VMLRadialGradientURL":"http =//code.highcharts.com/list(version)/gfx/vml-radial-gradient.png","canvasToolsURL":"http =//code.highcharts.com/list(version)/modules/canvas-tools.js","getTimezoneOffset":null,"timezoneOffset":0,"useUTC":true},"lang":{"contextButtonTitle":"Chart context menu","decimalPoint":".","downloadCSV":"Download CSV","downloadJPEG":"Download JPEG image","downloadPDF":"Download PDF document","downloadPNG":"Download PNG image","downloadSVG":"Download SVG vector image","downloadXLS":"Download XLS","drillUpText":"◁ Back to {series.name}","exitFullscreen":"Exit from full screen","exportData":{"annotationHeader":"Annotations","categoryDatetimeHeader":"DateTime","categoryHeader":"Category"},"hideData":"Hide data table","invalidDate":null,"loading":"Loading...","months":["January","February","March","April","May","June","July","August","September","October","November","December"],"noData":"No data to display","numericSymbolMagnitude":1000,"numericSymbols":["k","M","G","T","P","E"],"printChart":"Print chart","resetZoom":"Reset zoom","resetZoomTitle":"Reset zoom level 1:1","shortMonths":["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],"shortWeekdays":["Sat","Sun","Mon","Tue","Wed","Thu","Fri"],"thousandsSep":" ","viewData":"View data table","viewFullscreen":"View in full screen","weekdays":["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"]}},"type":"chart","fonts":[],"debug":false},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<div class="cell">
+<div class="cell-output-display">
+<div class="highchart html-widget html-fill-item" id="htmlwidget-ea243bdd5ae8c2999ade" style="width:100%;height:433px;"></div>
+<script type="application/json" data-for="htmlwidget-ea243bdd5ae8c2999ade">{"x":{"hc_opts":{"chart":{"reflow":true,"type":"bar"},"title":{"text":null},"yAxis":{"title":{"text":"Percentage"}},"credits":{"enabled":false},"exporting":{"enabled":false},"boost":{"enabled":false},"plotOptions":{"series":{"label":{"enabled":false},"turboThreshold":0,"dataLabels":{"enabled":true,"format":"{point.y:.0f}%"}},"treemap":{"layoutAlgorithm":"squarified"}},"xAxis":{"categories":["A","B","C","D"],"title":{"text":"category"}},"series":[{"data":[25,25,25,25],"name":"Percentage","showInLegend":false,"colorByPoint":true}],"colors":["#2563eb","#7c3aed","#059669","#dc2626"]},"theme":{"chart":{"backgroundColor":"transparent"},"colors":["#7cb5ec","#434348","#90ed7d","#f7a35c","#8085e9","#f15c80","#e4d354","#2b908f","#f45b5b","#91e8e1"]},"conf_opts":{"global":{"Date":null,"VMLRadialGradientURL":"http =//code.highcharts.com/list(version)/gfx/vml-radial-gradient.png","canvasToolsURL":"http =//code.highcharts.com/list(version)/modules/canvas-tools.js","getTimezoneOffset":null,"timezoneOffset":0,"useUTC":true},"lang":{"contextButtonTitle":"Chart context menu","decimalPoint":".","downloadCSV":"Download CSV","downloadJPEG":"Download JPEG image","downloadPDF":"Download PDF document","downloadPNG":"Download PNG image","downloadSVG":"Download SVG vector image","downloadXLS":"Download XLS","drillUpText":"◁ Back to {series.name}","exitFullscreen":"Exit from full screen","exportData":{"annotationHeader":"Annotations","categoryDatetimeHeader":"DateTime","categoryHeader":"Category"},"hideData":"Hide data table","invalidDate":null,"loading":"Loading...","months":["January","February","March","April","May","June","July","August","September","October","November","December"],"noData":"No data to display","numericSymbolMagnitude":1000,"numericSymbols":["k","M","G","T","P","E"],"printChart":"Print chart","resetZoom":"Reset zoom","resetZoomTitle":"Reset zoom level 1:1","shortMonths":["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],"shortWeekdays":["Sat","Sun","Mon","Tue","Wed","Thu","Fri"],"thousandsSep":" ","viewData":"View data table","viewFullscreen":"View in full screen","weekdays":["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"]}},"type":"chart","fonts":[],"debug":false},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="trends" class="level2">
+<h2 class="anchored" data-anchor-id="trends"><iconify-icon role="img" inline="" icon="ph:chart-line-fill" aria-label="Icon chart-line-fill from ph Iconify.design set." title="Icon chart-line-fill from ph Iconify.design set."></iconify-icon> Trends</h2>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true"><iconify-icon role="img" inline="" icon="mdi:chart-timeline-variant" aria-label="Icon chart-timeline-variant from mdi Iconify.design set." title="Icon chart-timeline-variant from mdi Iconify.design set."></iconify-icon> Overall Timeline</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false"><iconify-icon role="img" inline="" icon="mdi:gender-transgender" aria-label="Icon gender-transgender from mdi Iconify.design set." title="Icon gender-transgender from mdi Iconify.design set."></iconify-icon> Grouped View</a></li></ul>
+<div class="tab-content">
+<div id="tabset-2-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-2-1-tab">
+<p>Which of the <a href="#PDCCS1R" class="modal-link">following icons</a> refer to the function for cutting or removing parts of a picture ("cropping")?‘, preset = ’question’</p>
+<div class="cell">
+<div class="cell-output-display">
+<div class="highchart html-widget html-fill-item" id="htmlwidget-599e7f24606cd6af610a" style="width:100%;height:433px;"></div>
+<script type="application/json" data-for="htmlwidget-599e7f24606cd6af610a">{"x":{"hc_opts":{"chart":{"reflow":true,"type":"line"},"title":[],"yAxis":{"title":{"text":"Percentage"}},"credits":{"enabled":false},"exporting":{"enabled":false},"boost":{"enabled":false},"plotOptions":{"series":{"label":{"enabled":false},"turboThreshold":0},"treemap":{"layoutAlgorithm":"squarified"}},"xAxis":{"title":{"text":"time"},"categories":["Q1","Q2","Q3","Q4"],"type":"category"},"series":[{"name":"25.7317593756625","data":[["Q1",2]],"type":"line"},{"name":"25.9769573963811","data":[["Q1",2]],"type":"line"},{"name":"26.7687079365467","data":[["Q1",2]],"type":"line"},{"name":"28.0903989361277","data":[["Q1",2]],"type":"line"},{"name":"32.9279459448208","data":[["Q1",2]],"type":"line"},{"name":"33.9231316028663","data":[["Q1",2]],"type":"line"},{"name":"33.9826444101973","data":[["Q1",2]],"type":"line"},{"name":"34.0501079904321","data":[["Q1",2]],"type":"line"},{"name":"35.5721504880481","data":[["Q1",2]],"type":"line"},{"name":"35.7257214910248","data":[["Q1",2]],"type":"line"},{"name":"39.3439015445105","data":[["Q1",2]],"type":"line"},{"name":"39.5793953161923","data":[["Q1",2]],"type":"line"},{"name":"39.6972072215971","data":[["Q1",2]],"type":"line"},{"name":"40.6244109822612","data":[["Q1",2]],"type":"line"},{"name":"41.5928653017168","data":[["Q1",2]],"type":"line"},{"name":"43.7471361775935","data":[["Q1",2]],"type":"line"},{"name":"44.2966021956836","data":[["Q1",2]],"type":"line"},{"name":"45.1110262170316","data":[["Q1",2]],"type":"line"},{"name":"45.7284048942349","data":[["Q1",2]],"type":"line"},{"name":"46.4558064658836","data":[["Q1",2]],"type":"line"},{"name":"46.6927015727187","data":[["Q1",2]],"type":"line"},{"name":"49.3569431406303","data":[["Q1",2]],"type":"line"},{"name":"49.488991193923","data":[["Q1",2]],"type":"line"},{"name":"50.0864627884983","data":[["Q1",2]],"type":"line"},{"name":"50.5668259875662","data":[["Q1",2]],"type":"line"},{"name":"50.6184938298941","data":[["Q1",2]],"type":"line"},{"name":"51.4187529226036","data":[["Q1",2]],"type":"line"},{"name":"51.5851429122341","data":[["Q1",2]],"type":"line"},{"name":"51.7646989565019","data":[["Q1",2]],"type":"line"},{"name":"51.9393160274142","data":[["Q1",2]],"type":"line"},{"name":"53.5809760266716","data":[["Q1",2]],"type":"line"},{"name":"54.9830386842518","data":[["Q1",2]],"type":"line"},{"name":"55.6945922413982","data":[["Q1",2]],"type":"line"},{"name":"56.0115717589108","data":[["Q1",2]],"type":"line"},{"name":"57.4677571734386","data":[["Q1",2]],"type":"line"},{"name":"57.7529306647041","data":[["Q1",2]],"type":"line"},{"name":"58.3087648030638","data":[["Q1",2]],"type":"line"},{"name":"58.4448429983072","data":[["Q1",2]],"type":"line"},{"name":"59.0106323550863","data":[["Q1",2]],"type":"line"},{"name":"60.5267650306207","data":[["Q1",2]],"type":"line"},{"name":"61.3108067777678","data":[["Q1",2]],"type":"line"},{"name":"61.6994767750448","data":[["Q1",2]],"type":"line"},{"name":"63.4268849156753","data":[["Q1",2]],"type":"line"},{"name":"63.8340120181961","data":[["Q1",2]],"type":"line"},{"name":"65.0860778669338","data":[["Q1",2]],"type":"line"},{"name":"65.79067198369","data":[["Q1",2]],"type":"line"},{"name":"68.1194299745749","data":[["Q1",2]],"type":"line"},{"name":"77.6579300784831","data":[["Q1",2]],"type":"line"},{"name":"81.5016341078851","data":[["Q1",2]],"type":"line"},{"name":"82.8099948952486","data":[["Q1",2]],"type":"line"},{"name":"20.5007426505554","data":[["Q2",2]],"type":"line"},{"name":"24.6996003388638","data":[["Q2",2]],"type":"line"},{"name":"30.6945428594723","data":[["Q2",2]],"type":"line"},{"name":"31.2309295756258","data":[["Q2",2]],"type":"line"},{"name":"31.689234316182","data":[["Q2",2]],"type":"line"},{"name":"33.1533712519498","data":[["Q2",2]],"type":"line"},{"name":"34.262344900009","data":[["Q2",2]],"type":"line"},{"name":"34.8743508758449","data":[["Q2",2]],"type":"line"},{"name":"35.787880787228","data":[["Q2",2]],"type":"line"},{"name":"36.5695496303369","data":[["Q2",2]],"type":"line"},{"name":"39.3619885612641","data":[["Q2",2]],"type":"line"},{"name":"40.2207514745681","data":[["Q2",2]],"type":"line"},{"name":"40.3894098754194","data":[["Q2",2]],"type":"line"},{"name":"40.5814088594094","data":[["Q2",2]],"type":"line"},{"name":"42.0364021674455","data":[["Q2",2]],"type":"line"},{"name":"42.4651482033605","data":[["Q2",2]],"type":"line"},{"name":"42.5106197424161","data":[["Q2",2]],"type":"line"},{"name":"43.3150704485006","data":[["Q2",2]],"type":"line"},{"name":"43.6625475149056","data":[["Q2",2]],"type":"line"},{"name":"44.4134186584426","data":[["Q2",2]],"type":"line"},{"name":"46.067037658963","data":[["Q2",2]],"type":"line"},{"name":"46.5473376577508","data":[["Q2",2]],"type":"line"},{"name":"46.7303762801256","data":[["Q2",2]],"type":"line"},{"name":"46.881240829706","data":[["Q2",2]],"type":"line"},{"name":"47.0423615847717","data":[["Q2",2]],"type":"line"},{"name":"48.7494640029226","data":[["Q2",2]],"type":"line"},{"name":"48.930378708146","data":[["Q2",2]],"type":"line"},{"name":"49.0713243413492","data":[["Q2",2]],"type":"line"},{"name":"49.1665705171319","data":[["Q2",2]],"type":"line"},{"name":"49.3245841278662","data":[["Q2",2]],"type":"line"},{"name":"51.6602407391768","data":[["Q2",2]],"type":"line"},{"name":"53.8532556373479","data":[["Q2",2]],"type":"line"},{"name":"54.4734138731107","data":[["Q2",2]],"type":"line"},{"name":"54.5529296210639","data":[["Q2",2]],"type":"line"},{"name":"54.6572112416471","data":[["Q2",2]],"type":"line"},{"name":"54.9767294587355","data":[["Q2",2]],"type":"line"},{"name":"55.5344679107763","data":[["Q2",2]],"type":"line"},{"name":"55.779206016895","data":[["Q2",2]],"type":"line"},{"name":"58.769206244541","data":[["Q2",2]],"type":"line"},{"name":"61.09921266316","data":[["Q2",2]],"type":"line"},{"name":"63.1720023129956","data":[["Q2",2]],"type":"line"},{"name":"63.7849491359115","data":[["Q2",2]],"type":"line"},{"name":"67.2321142767664","data":[["Q2",2]],"type":"line"},{"name":"68.8072238160489","data":[["Q2",2]],"type":"line"},{"name":"68.9477776413424","data":[["Q2",2]],"type":"line"},{"name":"70.5290342602169","data":[["Q2",2]],"type":"line"},{"name":"72.9891593927778","data":[["Q2",2]],"type":"line"},{"name":"75.7259748032492","data":[["Q2",2]],"type":"line"},{"name":"80.7512702844072","data":[["Q2",2]],"type":"line"},{"name":"81.9267784852427","data":[["Q2",2]],"type":"line"},{"name":"19.2012916768923","data":[["Q3",2]],"type":"line"},{"name":"26.4178376128177","data":[["Q3",2]],"type":"line"},{"name":"28.0736662250615","data":[["Q3",2]],"type":"line"},{"name":"30.3379770000804","data":[["Q3",2]],"type":"line"},{"name":"31.019054726476","data":[["Q3",2]],"type":"line"},{"name":"31.0976713286283","data":[["Q3",2]],"type":"line"},{"name":"34.6099332753914","data":[["Q3",2]],"type":"line"},{"name":"37.2544348094963","data":[["Q3",2]],"type":"line"},{"name":"38.2264329581439","data":[["Q3",2]],"type":"line"},{"name":"38.8799585559076","data":[["Q3",2]],"type":"line"},{"name":"39.6798707529896","data":[["Q3",2]],"type":"line"},{"name":"40.8325112497937","data":[["Q3",2]],"type":"line"},{"name":"41.3697955608741","data":[["Q3",2]],"type":"line"},{"name":"41.6623829786889","data":[["Q3",2]],"type":"line"},{"name":"42.634532509152","data":[["Q3",2]],"type":"line"},{"name":"42.64163834449","data":[["Q3",2]],"type":"line"},{"name":"43.9567274705139","data":[["Q3",2]],"type":"line"},{"name":"44.4400995231139","data":[["Q3",2]],"type":"line"},{"name":"44.7552441806967","data":[["Q3",2]],"type":"line"},{"name":"45.0018892449587","data":[["Q3",2]],"type":"line"},{"name":"45.4105600439012","data":[["Q3",2]],"type":"line"},{"name":"46.2996218230644","data":[["Q3",2]],"type":"line"},{"name":"46.4644946134928","data":[["Q3",2]],"type":"line"},{"name":"46.613435215111","data":[["Q3",2]],"type":"line"},{"name":"46.7692923853746","data":[["Q3",2]],"type":"line"},{"name":"48.2082109005401","data":[["Q3",2]],"type":"line"},{"name":"51.8578136576692","data":[["Q3",2]],"type":"line"},{"name":"52.7195521962373","data":[["Q3",2]],"type":"line"},{"name":"53.216679643724","data":[["Q3",2]],"type":"line"},{"name":"53.5307985842729","data":[["Q3",2]],"type":"line"},{"name":"53.7997777099213","data":[["Q3",2]],"type":"line"},{"name":"56.3969633221522","data":[["Q3",2]],"type":"line"},{"name":"56.5478521836527","data":[["Q3",2]],"type":"line"},{"name":"56.7231466794414","data":[["Q3",2]],"type":"line"},{"name":"56.913743089838","data":[["Q3",2]],"type":"line"},{"name":"57.7911080591519","data":[["Q3",2]],"type":"line"},{"name":"59.5485451105077","data":[["Q3",2]],"type":"line"},{"name":"60.5203385234553","data":[["Q3",2]],"type":"line"},{"name":"61.8160827121277","data":[["Q3",2]],"type":"line"},{"name":"62.3237162245623","data":[["Q3",2]],"type":"line"},{"name":"62.5668056674179","data":[["Q3",2]],"type":"line"},{"name":"64.6546008002843","data":[["Q3",2]],"type":"line"},{"name":"64.9025578394318","data":[["Q3",2]],"type":"line"},{"name":"66.4525851972402","data":[["Q3",2]],"type":"line"},{"name":"66.6488043457046","data":[["Q3",2]],"type":"line"},{"name":"68.3612269615919","data":[["Q3",2]],"type":"line"},{"name":"70.4097867279501","data":[["Q3",2]],"type":"line"},{"name":"71.6682628763502","data":[["Q3",2]],"type":"line"},{"name":"73.3806247122369","data":[["Q3",2]],"type":"line"},{"name":"78.6365535382622","data":[["Q3",2]],"type":"line"},{"name":"15.3624668653878","data":[["Q4",2]],"type":"line"},{"name":"24.9808709511779","data":[["Q4",2]],"type":"line"},{"name":"27.2799851932737","data":[["Q4",2]],"type":"line"},{"name":"28.341602585423","data":[["Q4",2]],"type":"line"},{"name":"31.024081480902","data":[["Q4",2]],"type":"line"},{"name":"32.2177987310403","data":[["Q4",2]],"type":"line"},{"name":"33.56005599388","data":[["Q4",2]],"type":"line"},{"name":"34.6036864953983","data":[["Q4",2]],"type":"line"},{"name":"34.6380681409263","data":[["Q4",2]],"type":"line"},{"name":"34.7213692533937","data":[["Q4",2]],"type":"line"},{"name":"37.0173070601994","data":[["Q4",2]],"type":"line"},{"name":"39.0666315606329","data":[["Q4",2]],"type":"line"},{"name":"40.9961061927931","data":[["Q4",2]],"type":"line"},{"name":"42.7432906143688","data":[["Q4",2]],"type":"line"},{"name":"42.908128884081","data":[["Q4",2]],"type":"line"},{"name":"43.0001696956517","data":[["Q4",2]],"type":"line"},{"name":"43.1245200093334","data":[["Q4",2]],"type":"line"},{"name":"44.2929349848143","data":[["Q4",2]],"type":"line"},{"name":"44.3812871334948","data":[["Q4",2]],"type":"line"},{"name":"44.786861009034","data":[["Q4",2]],"type":"line"},{"name":"45.1297113276375","data":[["Q4",2]],"type":"line"},{"name":"45.5739277551159","data":[["Q4",2]],"type":"line"},{"name":"45.7940699724463","data":[["Q4",2]],"type":"line"},{"name":"46.1586171170263","data":[["Q4",2]],"type":"line"},{"name":"47.9166295634143","data":[["Q4",2]],"type":"line"},{"name":"49.5717986697695","data":[["Q4",2]],"type":"line"},{"name":"50.7950634009576","data":[["Q4",2]],"type":"line"},{"name":"50.9793955028797","data":[["Q4",2]],"type":"line"},{"name":"51.0576258713686","data":[["Q4",2]],"type":"line"},{"name":"51.1694127434557","data":[["Q4",2]],"type":"line"},{"name":"51.2710593829579","data":[["Q4",2]],"type":"line"},{"name":"52.3005967675477","data":[["Q4",2]],"type":"line"},{"name":"53.2391235311596","data":[["Q4",2]],"type":"line"},{"name":"54.5173004325007","data":[["Q4",2]],"type":"line"},{"name":"55.3972074058605","data":[["Q4",2]],"type":"line"},{"name":"56.527722362507","data":[["Q4",2]],"type":"line"},{"name":"56.7725607961882","data":[["Q4",2]],"type":"line"},{"name":"58.225954392621","data":[["Q4",2]],"type":"line"},{"name":"59.1194648333755","data":[["Q4",2]],"type":"line"},{"name":"59.6656482277825","data":[["Q4",2]],"type":"line"},{"name":"60.3187515946374","data":[["Q4",2]],"type":"line"},{"name":"60.3296038115014","data":[["Q4",2]],"type":"line"},{"name":"61.5356336150137","data":[["Q4",2]],"type":"line"},{"name":"65.3835705454505","data":[["Q4",2]],"type":"line"},{"name":"66.9700582012126","data":[["Q4",2]],"type":"line"},{"name":"72.7470590664431","data":[["Q4",2]],"type":"line"},{"name":"76.8036970520462","data":[["Q4",2]],"type":"line"},{"name":"79.9582007712195","data":[["Q4",2]],"type":"line"},{"name":"82.5343394800777","data":[["Q4",2]],"type":"line"},{"name":"98.6155990241361","data":[["Q4",2]],"type":"line"}]},"theme":{"chart":{"backgroundColor":"transparent"},"colors":["#7cb5ec","#434348","#90ed7d","#f7a35c","#8085e9","#f15c80","#e4d354","#2b908f","#f45b5b","#91e8e1"]},"conf_opts":{"global":{"Date":null,"VMLRadialGradientURL":"http =//code.highcharts.com/list(version)/gfx/vml-radial-gradient.png","canvasToolsURL":"http =//code.highcharts.com/list(version)/modules/canvas-tools.js","getTimezoneOffset":null,"timezoneOffset":0,"useUTC":true},"lang":{"contextButtonTitle":"Chart context menu","decimalPoint":".","downloadCSV":"Download CSV","downloadJPEG":"Download JPEG image","downloadPDF":"Download PDF document","downloadPNG":"Download PNG image","downloadSVG":"Download SVG vector image","downloadXLS":"Download XLS","drillUpText":"◁ Back to {series.name}","exitFullscreen":"Exit from full screen","exportData":{"annotationHeader":"Annotations","categoryDatetimeHeader":"DateTime","categoryHeader":"Category"},"hideData":"Hide data table","invalidDate":null,"loading":"Loading...","months":["January","February","March","April","May","June","July","August","September","October","November","December"],"noData":"No data to display","numericSymbolMagnitude":1000,"numericSymbols":["k","M","G","T","P","E"],"printChart":"Print chart","resetZoom":"Reset zoom","resetZoomTitle":"Reset zoom level 1:1","shortMonths":["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],"shortWeekdays":["Sat","Sun","Mon","Tue","Wed","Thu","Fri"],"thousandsSep":" ","viewData":"View data table","viewFullscreen":"View in full screen","weekdays":["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"]}},"type":"chart","fonts":[],"debug":false},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+</div>
+<div id="tabset-2-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-2-tab">
+<div class="cell">
+<div class="cell-output-display">
+<div class="highchart html-widget html-fill-item" id="htmlwidget-7979a875f60a7abd4f55" style="width:100%;height:433px;"></div>
+<script type="application/json" data-for="htmlwidget-7979a875f60a7abd4f55">{"x":{"hc_opts":{"chart":{"reflow":true,"type":"line"},"title":[],"yAxis":{"title":{"text":"Percentage"}},"credits":{"enabled":false},"exporting":{"enabled":false},"boost":{"enabled":false},"plotOptions":{"series":{"label":{"enabled":false},"turboThreshold":0},"treemap":{"layoutAlgorithm":"squarified"}},"xAxis":{"title":{"text":"time"},"categories":["Q1","Q2","Q3","Q4"],"type":"category"},"series":[{"name":"25.7317593756625 - Group 2","data":[["Q1",4]],"type":"line"},{"name":"25.9769573963811 - Group 2","data":[["Q1",4]],"type":"line"},{"name":"26.7687079365467 - Group 1","data":[["Q1",4]],"type":"line"},{"name":"28.0903989361277 - Group 2","data":[["Q1",4]],"type":"line"},{"name":"32.9279459448208 - Group 1","data":[["Q1",4]],"type":"line"},{"name":"33.9231316028663 - Group 1","data":[["Q1",4]],"type":"line"},{"name":"33.9826444101973 - Group 1","data":[["Q1",4]],"type":"line"},{"name":"34.0501079904321 - Group 2","data":[["Q1",4]],"type":"line"},{"name":"35.5721504880481 - Group 2","data":[["Q1",4]],"type":"line"},{"name":"35.7257214910248 - Group 2","data":[["Q1",4]],"type":"line"},{"name":"39.3439015445105 - Group 2","data":[["Q1",4]],"type":"line"},{"name":"39.5793953161923 - Group 1","data":[["Q1",4]],"type":"line"},{"name":"39.6972072215971 - Group 1","data":[["Q1",4]],"type":"line"},{"name":"40.6244109822612 - Group 1","data":[["Q1",4]],"type":"line"},{"name":"41.5928653017168 - Group 1","data":[["Q1",4]],"type":"line"},{"name":"43.7471361775935 - Group 2","data":[["Q1",4]],"type":"line"},{"name":"44.2966021956836 - Group 2","data":[["Q1",4]],"type":"line"},{"name":"45.1110262170316 - Group 1","data":[["Q1",4]],"type":"line"},{"name":"45.7284048942349 - Group 1","data":[["Q1",4]],"type":"line"},{"name":"46.4558064658836 - Group 2","data":[["Q1",4]],"type":"line"},{"name":"46.6927015727187 - Group 1","data":[["Q1",4]],"type":"line"},{"name":"49.3569431406303 - Group 1","data":[["Q1",4]],"type":"line"},{"name":"49.488991193923 - Group 2","data":[["Q1",4]],"type":"line"},{"name":"50.0864627884983 - Group 1","data":[["Q1",4]],"type":"line"},{"name":"50.5668259875662 - Group 2","data":[["Q1",4]],"type":"line"},{"name":"50.6184938298941 - Group 2","data":[["Q1",4]],"type":"line"},{"name":"51.4187529226036 - Group 2","data":[["Q1",4]],"type":"line"},{"name":"51.5851429122341 - Group 2","data":[["Q1",4]],"type":"line"},{"name":"51.7646989565019 - Group 2","data":[["Q1",4]],"type":"line"},{"name":"51.9393160274142 - Group 1","data":[["Q1",4]],"type":"line"},{"name":"53.5809760266716 - Group 1","data":[["Q1",4]],"type":"line"},{"name":"54.9830386842518 - Group 2","data":[["Q1",4]],"type":"line"},{"name":"55.6945922413982 - Group 1","data":[["Q1",4]],"type":"line"},{"name":"56.0115717589108 - Group 1","data":[["Q1",4]],"type":"line"},{"name":"57.4677571734386 - Group 1","data":[["Q1",4]],"type":"line"},{"name":"57.7529306647041 - Group 2","data":[["Q1",4]],"type":"line"},{"name":"58.3087648030638 - Group 1","data":[["Q1",4]],"type":"line"},{"name":"58.4448429983072 - Group 2","data":[["Q1",4]],"type":"line"},{"name":"59.0106323550863 - Group 2","data":[["Q1",4]],"type":"line"},{"name":"60.5267650306207 - Group 2","data":[["Q1",4]],"type":"line"},{"name":"61.3108067777678 - Group 2","data":[["Q1",4]],"type":"line"},{"name":"61.6994767750448 - Group 1","data":[["Q1",4]],"type":"line"},{"name":"63.4268849156753 - Group 1","data":[["Q1",4]],"type":"line"},{"name":"63.8340120181961 - Group 1","data":[["Q1",4]],"type":"line"},{"name":"65.0860778669338 - Group 1","data":[["Q1",4]],"type":"line"},{"name":"65.79067198369 - Group 2","data":[["Q1",4]],"type":"line"},{"name":"68.1194299745749 - Group 1","data":[["Q1",4]],"type":"line"},{"name":"77.6579300784831 - Group 2","data":[["Q1",4]],"type":"line"},{"name":"81.5016341078851 - Group 2","data":[["Q1",4]],"type":"line"},{"name":"82.8099948952486 - Group 1","data":[["Q1",4]],"type":"line"},{"name":"20.5007426505554 - Group 1","data":[["Q2",4]],"type":"line"},{"name":"24.6996003388638 - Group 1","data":[["Q2",4]],"type":"line"},{"name":"30.6945428594723 - Group 2","data":[["Q2",4]],"type":"line"},{"name":"31.2309295756258 - Group 2","data":[["Q2",4]],"type":"line"},{"name":"31.689234316182 - Group 1","data":[["Q2",4]],"type":"line"},{"name":"33.1533712519498 - Group 1","data":[["Q2",4]],"type":"line"},{"name":"34.262344900009 - Group 2","data":[["Q2",4]],"type":"line"},{"name":"34.8743508758449 - Group 2","data":[["Q2",4]],"type":"line"},{"name":"35.787880787228 - Group 2","data":[["Q2",4]],"type":"line"},{"name":"36.5695496303369 - Group 2","data":[["Q2",4]],"type":"line"},{"name":"39.3619885612641 - Group 1","data":[["Q2",4]],"type":"line"},{"name":"40.2207514745681 - Group 2","data":[["Q2",4]],"type":"line"},{"name":"40.3894098754194 - Group 2","data":[["Q2",4]],"type":"line"},{"name":"40.5814088594094 - Group 1","data":[["Q2",4]],"type":"line"},{"name":"42.0364021674455 - Group 2","data":[["Q2",4]],"type":"line"},{"name":"42.4651482033605 - Group 1","data":[["Q2",4]],"type":"line"},{"name":"42.5106197424161 - Group 2","data":[["Q2",4]],"type":"line"},{"name":"43.3150704485006 - Group 1","data":[["Q2",4]],"type":"line"},{"name":"43.6625475149056 - Group 2","data":[["Q2",4]],"type":"line"},{"name":"44.4134186584426 - Group 2","data":[["Q2",4]],"type":"line"},{"name":"46.067037658963 - Group 2","data":[["Q2",4]],"type":"line"},{"name":"46.5473376577508 - Group 1","data":[["Q2",4]],"type":"line"},{"name":"46.7303762801256 - Group 1","data":[["Q2",4]],"type":"line"},{"name":"46.881240829706 - Group 1","data":[["Q2",4]],"type":"line"},{"name":"47.0423615847717 - Group 2","data":[["Q2",4]],"type":"line"},{"name":"48.7494640029226 - Group 1","data":[["Q2",4]],"type":"line"},{"name":"48.930378708146 - Group 2","data":[["Q2",4]],"type":"line"},{"name":"49.0713243413492 - Group 1","data":[["Q2",4]],"type":"line"},{"name":"49.1665705171319 - Group 2","data":[["Q2",4]],"type":"line"},{"name":"49.3245841278662 - Group 2","data":[["Q2",4]],"type":"line"},{"name":"51.6602407391768 - Group 1","data":[["Q2",4]],"type":"line"},{"name":"53.8532556373479 - Group 2","data":[["Q2",4]],"type":"line"},{"name":"54.4734138731107 - Group 2","data":[["Q2",4]],"type":"line"},{"name":"54.5529296210639 - Group 1","data":[["Q2",4]],"type":"line"},{"name":"54.6572112416471 - Group 2","data":[["Q2",4]],"type":"line"},{"name":"54.9767294587355 - Group 1","data":[["Q2",4]],"type":"line"},{"name":"55.5344679107763 - Group 2","data":[["Q2",4]],"type":"line"},{"name":"55.779206016895 - Group 1","data":[["Q2",4]],"type":"line"},{"name":"58.769206244541 - Group 1","data":[["Q2",4]],"type":"line"},{"name":"61.09921266316 - Group 2","data":[["Q2",4]],"type":"line"},{"name":"63.1720023129956 - Group 1","data":[["Q2",4]],"type":"line"},{"name":"63.7849491359115 - Group 2","data":[["Q2",4]],"type":"line"},{"name":"67.2321142767664 - Group 1","data":[["Q2",4]],"type":"line"},{"name":"68.8072238160489 - Group 1","data":[["Q2",4]],"type":"line"},{"name":"68.9477776413424 - Group 2","data":[["Q2",4]],"type":"line"},{"name":"70.5290342602169 - Group 1","data":[["Q2",4]],"type":"line"},{"name":"72.9891593927778 - Group 1","data":[["Q2",4]],"type":"line"},{"name":"75.7259748032492 - Group 1","data":[["Q2",4]],"type":"line"},{"name":"80.7512702844072 - Group 1","data":[["Q2",4]],"type":"line"},{"name":"81.9267784852427 - Group 2","data":[["Q2",4]],"type":"line"},{"name":"19.2012916768923 - Group 2","data":[["Q3",4]],"type":"line"},{"name":"26.4178376128177 - Group 2","data":[["Q3",4]],"type":"line"},{"name":"28.0736662250615 - Group 2","data":[["Q3",4]],"type":"line"},{"name":"30.3379770000804 - Group 2","data":[["Q3",4]],"type":"line"},{"name":"31.019054726476 - Group 1","data":[["Q3",4]],"type":"line"},{"name":"31.0976713286283 - Group 2","data":[["Q3",4]],"type":"line"},{"name":"34.6099332753914 - Group 1","data":[["Q3",4]],"type":"line"},{"name":"37.2544348094963 - Group 2","data":[["Q3",4]],"type":"line"},{"name":"38.2264329581439 - Group 2","data":[["Q3",4]],"type":"line"},{"name":"38.8799585559076 - Group 2","data":[["Q3",4]],"type":"line"},{"name":"39.6798707529896 - Group 1","data":[["Q3",4]],"type":"line"},{"name":"40.8325112497937 - Group 2","data":[["Q3",4]],"type":"line"},{"name":"41.3697955608741 - Group 2","data":[["Q3",4]],"type":"line"},{"name":"41.6623829786889 - Group 1","data":[["Q3",4]],"type":"line"},{"name":"42.634532509152 - Group 1","data":[["Q3",4]],"type":"line"},{"name":"42.64163834449 - Group 2","data":[["Q3",4]],"type":"line"},{"name":"43.9567274705139 - Group 1","data":[["Q3",4]],"type":"line"},{"name":"44.4400995231139 - Group 1","data":[["Q3",4]],"type":"line"},{"name":"44.7552441806967 - Group 2","data":[["Q3",4]],"type":"line"},{"name":"45.0018892449587 - Group 1","data":[["Q3",4]],"type":"line"},{"name":"45.4105600439012 - Group 1","data":[["Q3",4]],"type":"line"},{"name":"46.2996218230644 - Group 2","data":[["Q3",4]],"type":"line"},{"name":"46.4644946134928 - Group 1","data":[["Q3",4]],"type":"line"},{"name":"46.613435215111 - Group 1","data":[["Q3",4]],"type":"line"},{"name":"46.7692923853746 - Group 2","data":[["Q3",4]],"type":"line"},{"name":"48.2082109005401 - Group 2","data":[["Q3",4]],"type":"line"},{"name":"51.8578136576692 - Group 1","data":[["Q3",4]],"type":"line"},{"name":"52.7195521962373 - Group 1","data":[["Q3",4]],"type":"line"},{"name":"53.216679643724 - Group 2","data":[["Q3",4]],"type":"line"},{"name":"53.5307985842729 - Group 2","data":[["Q3",4]],"type":"line"},{"name":"53.7997777099213 - Group 1","data":[["Q3",4]],"type":"line"},{"name":"56.3969633221522 - Group 1","data":[["Q3",4]],"type":"line"},{"name":"56.5478521836527 - Group 2","data":[["Q3",4]],"type":"line"},{"name":"56.7231466794414 - Group 1","data":[["Q3",4]],"type":"line"},{"name":"56.913743089838 - Group 1","data":[["Q3",4]],"type":"line"},{"name":"57.7911080591519 - Group 2","data":[["Q3",4]],"type":"line"},{"name":"59.5485451105077 - Group 2","data":[["Q3",4]],"type":"line"},{"name":"60.5203385234553 - Group 1","data":[["Q3",4]],"type":"line"},{"name":"61.8160827121277 - Group 2","data":[["Q3",4]],"type":"line"},{"name":"62.3237162245623 - Group 1","data":[["Q3",4]],"type":"line"},{"name":"62.5668056674179 - Group 1","data":[["Q3",4]],"type":"line"},{"name":"64.6546008002843 - Group 2","data":[["Q3",4]],"type":"line"},{"name":"64.9025578394318 - Group 1","data":[["Q3",4]],"type":"line"},{"name":"66.4525851972402 - Group 1","data":[["Q3",4]],"type":"line"},{"name":"66.6488043457046 - Group 2","data":[["Q3",4]],"type":"line"},{"name":"68.3612269615919 - Group 1","data":[["Q3",4]],"type":"line"},{"name":"70.4097867279501 - Group 1","data":[["Q3",4]],"type":"line"},{"name":"71.6682628763502 - Group 2","data":[["Q3",4]],"type":"line"},{"name":"73.3806247122369 - Group 1","data":[["Q3",4]],"type":"line"},{"name":"78.6365535382622 - Group 2","data":[["Q3",4]],"type":"line"},{"name":"15.3624668653878 - Group 1","data":[["Q4",4]],"type":"line"},{"name":"24.9808709511779 - Group 2","data":[["Q4",4]],"type":"line"},{"name":"27.2799851932737 - Group 2","data":[["Q4",4]],"type":"line"},{"name":"28.341602585423 - Group 2","data":[["Q4",4]],"type":"line"},{"name":"31.024081480902 - Group 1","data":[["Q4",4]],"type":"line"},{"name":"32.2177987310403 - Group 2","data":[["Q4",4]],"type":"line"},{"name":"33.56005599388 - Group 2","data":[["Q4",4]],"type":"line"},{"name":"34.6036864953983 - Group 1","data":[["Q4",4]],"type":"line"},{"name":"34.6380681409263 - Group 2","data":[["Q4",4]],"type":"line"},{"name":"34.7213692533937 - Group 1","data":[["Q4",4]],"type":"line"},{"name":"37.0173070601994 - Group 2","data":[["Q4",4]],"type":"line"},{"name":"39.0666315606329 - Group 1","data":[["Q4",4]],"type":"line"},{"name":"40.9961061927931 - Group 1","data":[["Q4",4]],"type":"line"},{"name":"42.7432906143688 - Group 2","data":[["Q4",4]],"type":"line"},{"name":"42.908128884081 - Group 1","data":[["Q4",4]],"type":"line"},{"name":"43.0001696956517 - Group 1","data":[["Q4",4]],"type":"line"},{"name":"43.1245200093334 - Group 2","data":[["Q4",4]],"type":"line"},{"name":"44.2929349848143 - Group 1","data":[["Q4",4]],"type":"line"},{"name":"44.3812871334948 - Group 2","data":[["Q4",4]],"type":"line"},{"name":"44.786861009034 - Group 2","data":[["Q4",4]],"type":"line"},{"name":"45.1297113276375 - Group 2","data":[["Q4",4]],"type":"line"},{"name":"45.5739277551159 - Group 1","data":[["Q4",4]],"type":"line"},{"name":"45.7940699724463 - Group 2","data":[["Q4",4]],"type":"line"},{"name":"46.1586171170263 - Group 2","data":[["Q4",4]],"type":"line"},{"name":"47.9166295634143 - Group 1","data":[["Q4",4]],"type":"line"},{"name":"49.5717986697695 - Group 1","data":[["Q4",4]],"type":"line"},{"name":"50.7950634009576 - Group 1","data":[["Q4",4]],"type":"line"},{"name":"50.9793955028797 - Group 2","data":[["Q4",4]],"type":"line"},{"name":"51.0576258713686 - Group 1","data":[["Q4",4]],"type":"line"},{"name":"51.1694127434557 - Group 2","data":[["Q4",4]],"type":"line"},{"name":"51.2710593829579 - Group 2","data":[["Q4",4]],"type":"line"},{"name":"52.3005967675477 - Group 1","data":[["Q4",4]],"type":"line"},{"name":"53.2391235311596 - Group 1","data":[["Q4",4]],"type":"line"},{"name":"54.5173004325007 - Group 2","data":[["Q4",4]],"type":"line"},{"name":"55.3972074058605 - Group 1","data":[["Q4",4]],"type":"line"},{"name":"56.527722362507 - Group 1","data":[["Q4",4]],"type":"line"},{"name":"56.7725607961882 - Group 2","data":[["Q4",4]],"type":"line"},{"name":"58.225954392621 - Group 1","data":[["Q4",4]],"type":"line"},{"name":"59.1194648333755 - Group 2","data":[["Q4",4]],"type":"line"},{"name":"59.6656482277825 - Group 1","data":[["Q4",4]],"type":"line"},{"name":"60.3187515946374 - Group 2","data":[["Q4",4]],"type":"line"},{"name":"60.3296038115014 - Group 1","data":[["Q4",4]],"type":"line"},{"name":"61.5356336150137 - Group 2","data":[["Q4",4]],"type":"line"},{"name":"65.3835705454505 - Group 1","data":[["Q4",4]],"type":"line"},{"name":"66.9700582012126 - Group 2","data":[["Q4",4]],"type":"line"},{"name":"72.7470590664431 - Group 1","data":[["Q4",4]],"type":"line"},{"name":"76.8036970520462 - Group 1","data":[["Q4",4]],"type":"line"},{"name":"79.9582007712195 - Group 2","data":[["Q4",4]],"type":"line"},{"name":"82.5343394800777 - Group 1","data":[["Q4",4]],"type":"line"},{"name":"98.6155990241361 - Group 2","data":[["Q4",4]],"type":"line"}]},"theme":{"chart":{"backgroundColor":"transparent"},"colors":["#7cb5ec","#434348","#90ed7d","#f7a35c","#8085e9","#f15c80","#e4d354","#2b908f","#f45b5b","#91e8e1"]},"conf_opts":{"global":{"Date":null,"VMLRadialGradientURL":"http =//code.highcharts.com/list(version)/gfx/vml-radial-gradient.png","canvasToolsURL":"http =//code.highcharts.com/list(version)/modules/canvas-tools.js","getTimezoneOffset":null,"timezoneOffset":0,"useUTC":true},"lang":{"contextButtonTitle":"Chart context menu","decimalPoint":".","downloadCSV":"Download CSV","downloadJPEG":"Download JPEG image","downloadPDF":"Download PDF document","downloadPNG":"Download PNG image","downloadSVG":"Download SVG vector image","downloadXLS":"Download XLS","drillUpText":"◁ Back to {series.name}","exitFullscreen":"Exit from full screen","exportData":{"annotationHeader":"Annotations","categoryDatetimeHeader":"DateTime","categoryHeader":"Category"},"hideData":"Hide data table","invalidDate":null,"loading":"Loading...","months":["January","February","March","April","May","June","July","August","September","October","November","December"],"noData":"No data to display","numericSymbolMagnitude":1000,"numericSymbols":["k","M","G","T","P","E"],"printChart":"Print chart","resetZoom":"Reset zoom","resetZoomTitle":"Reset zoom level 1:1","shortMonths":["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],"shortWeekdays":["Sat","Sun","Mon","Tue","Wed","Thu","Fri"],"thousandsSep":" ","viewData":"View data table","viewFullscreen":"View in full screen","weekdays":["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"]}},"type":"chart","fonts":[],"debug":false},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+</div>
+</div>
+</div>
+<nav class="pagination-nav pagination-bottom" role="navigation" aria-label="Page navigation">
+  <div class="pagination-container">
+    <button class="pagination-btn pagination-prev pagination-disabled" disabled="" aria-label="Previous page">
+      <svg class="pagination-icon" width="18" height="18" viewbox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 16L6 10L12 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+    </button>
+    <div class="pagination-info">
+      <span class="pagination-prefix"></span>
+      <input type="number" class="pagination-input" id="page-input-bottom" min="1" max="2" value="1" aria-label="Current page">
+      <span class="pagination-separator"> / 2</span>
+    </div>
+    <a href="analysis_p2.html" class="pagination-btn pagination-next" aria-label="Next page">
+      <svg class="pagination-icon" width="18" height="18" viewbox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M8 16L14 10L8 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+    </a>
+  </div>
+</nav>
+
+<!-- Pagination Navigation Script -->
+<script>
+(function() {
+  const pageUrls = ["analysis.html","analysis_p2.html"];
+  const pageInput = document.getElementById('page-input-bottom');
+  
+  if (pageInput) {
+    pageInput.addEventListener('change', function() {
+      const pageNum = parseInt(this.value);
+      if (pageNum >= 1 && pageNum <= pageUrls.length) {
+        window.location.href = pageUrls[pageNum - 1];
+      } else {
+        this.value = this.getAttribute('value');
+      }
+    });
+    
+    pageInput.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        this.blur();
+      }
+    });
+  }
+})();
+</script>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    // For code content inside modals, clipBoardJS needs to be initialized with a container option
+    // TODO: Check when it could be a function (https://github.com/zenorocha/clipboard.js/issues/860)
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp('/' + window.location.host + '/');
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      // TODO in 1.5, we should make sure this works without a callout special case
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p><a href="https://favstats.github.io/dashboardr/" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.25rem 0.5rem; background: rgba(0, 0, 0, 0.05); border-radius: 4px; font-size: 1rem; color: inherit; text-decoration: none; opacity: 0.8; transition: opacity 0.2s ease, background 0.2s ease;" onmouseover="this.style.opacity='1'; this.style.background='rgba(0, 0, 0, 0.08)';" onmouseout="this.style.opacity='0.8'; this.style.background='rgba(0, 0, 0, 0.05)';"><img src="https://raw.githubusercontent.com/favstats/dashboardr/refs/heads/main/man/figures/logo.svg" alt="dashboardr logo" style="width: 24px; height: 24px; object-fit: contain;"><span style="font-weight: 500;">Powered by dashboardr</span></a></p>
+</div>
+  </div>
+</footer>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+      var toc = document.createElement("div");
+      toc.id = "custom-toc";
+      toc.style.position = "fixed";
+      toc.style.top = "0";
+      toc.style.right = "-300px";
+      toc.style.width = "260px";
+      toc.style.height = "100%";
+      toc.style.background = "white";
+      toc.style.padding = "10px";
+      toc.style.boxShadow = "0px 2px 5px rgba(0, 0, 0, 0.2)";
+      toc.style.transition = "right 0.3s ease-in-out";
+      toc.style.overflowY = "auto";
+      toc.style.zIndex = "999";
+  
+      var tocTitle = document.createElement("h3");
+      tocTitle.innerText = "Navigation";
+      toc.appendChild(tocTitle);
+  
+      var headers = document.querySelectorAll("h2, h3, h4");
+      headers.forEach(function (header, index) {
+          if (!header.id) {
+              header.id = "section-" + index;
+          }
+  
+          var link = document.createElement("a");
+          link.innerText = header.innerText;
+          link.href = "#" + header.id;
+          link.style.display = "block";
+          link.style.padding = "5px 0";
+          link.style.color = "#007bff";
+          link.style.textDecoration = "none";
+  
+          toc.appendChild(link);
+      });
+  
+      document.body.appendChild(toc);
+  
+      var button = document.createElement("button");
+      button.id = "toggle-toc";
+      button.innerHTML = "📑";
+      button.style.position = "fixed";
+      button.style.top = "15px";
+      button.style.right = "15px";
+      button.style.backgroundColor = "white";
+      button.style.color = "#333";
+      button.style.border = "2px solid #ccc";
+      button.style.padding = "10px 12px";
+      button.style.cursor = "pointer";
+      button.style.borderRadius = "8px";
+      button.style.fontSize = "22px";
+      button.style.zIndex = "1000";
+      button.style.boxShadow = "0px 3px 6px rgba(0, 0, 0, 0.2)";
+      button.style.width = "50px";
+      button.style.height = "50px";
+  
+      document.body.appendChild(button);
+  
+      button.addEventListener("click", function () {
+          if (toc.style.right === "0px") {
+              toc.style.right = "-300px";
+          } else {
+              toc.style.right = "0px";
+          }
+      });
+  });
+</script>
+
+
+
+
+</body></html>
