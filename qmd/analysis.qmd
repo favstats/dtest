@@ -8,7 +8,7 @@ format: html
 library(dashboardr)
 ```
 
-# Data Analysis with Iconified Tabs
+# Data Analysis with Iconified Tabs 2
 
 Check out the tabs below -x they all have icons! ✨
 

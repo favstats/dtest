@@ -153,7 +153,7 @@ dashboard <- create_dashboard(
     data = sample_data,
     visualizations = all_viz,
     text = md_text(
-      "# Data Analysis with Iconified Tabs",
+      "# Data Analysis with Iconified Tabs 2",
       "",
       "Check out the tabs below -x they all have icons! ✨",
       "",
@@ -172,20 +172,20 @@ cat("╚════════════════════════
 
 cat("🎨 Check the tabs - they all have icons now!\n\n")
 
-usethis::use_git()
-
-usethis::use_github()
-
-
-
+# usethis::use_git()
+#
 # usethis::use_github()
-usethis::use_github_pages(
-  branch = usethis::git_default_branch(),
-  path   = "/docs"
-)
+#
+#
+#
+# # usethis::use_github()
+# usethis::use_github_pages(
+#   branch = usethis::git_default_branch(),
+#   path   = "/docs"
+# )
 
 
 
-# gert::git_add(".")
-# gert::git_commit("update")
-# gert::git_push()
+gert::git_add(".")
+gert::git_commit("update")
+gert::git_push()
